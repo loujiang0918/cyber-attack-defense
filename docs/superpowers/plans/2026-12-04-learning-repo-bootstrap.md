@@ -8,7 +8,7 @@
 
 **Tech Stack:** Markdown、Git Bash（awk、sed、grep、diff）、本地 git。
 
-**执行约定：** 所有命令都在仓库根目录 `D:\code\cyber-attack-defense` 下用 Git Bash 执行。每次 Bash 调用都是新的 shell，所以用到提取命令的步骤都自带函数定义。
+**执行约定：** 所有命令都在仓库根目录 `D:\code\cyber-attack-defense` 下用 Git Bash 执行。每次 Bash 调用都是新的 shell，所以用到提取命令的步骤都自带函数定义。这个环境里的 `grep` 是 ugrep，输出带 CRLF 行尾；grep 的输出在参与 diff 或被当作路径读取之前，先用 `tr -d '\r'` 去掉行尾的 `\r`。
 
 **外部链接：** 引导页里的 22 个外部链接已在 2026-12-04 逐个打开核实，清单见任务 4 的 Step 3。
 
@@ -662,7 +662,7 @@ OK 00-start/linux.md
 
 Run:
 ```bash
-diff <(grep -h -o -E 'https?://[^ )]+' 00-start/ethics.md 00-start/http.md 00-start/burp.md 00-start/linux.md | LC_ALL=C sort -u) <(cat <<'EOF' | LC_ALL=C sort -u
+diff <(grep -h -o -E 'https?://[^ )]+' 00-start/ethics.md 00-start/http.md 00-start/burp.md 00-start/linux.md | tr -d '\r' | LC_ALL=C sort -u) <(cat <<'EOF' | LC_ALL=C sort -u
 https://101.lug.ustc.edu.cn/
 https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html
 https://flk.npc.gov.cn/
@@ -764,7 +764,7 @@ Expected: 一行提交摘要，`[main xxxxxxx] docs: scaffold stage 0 note files
 
 Run:
 ```bash
-grep -o -E '\]\([^)]+\.md\)' README.md | sed -E 's/^\]\((.*)\)$/\1/' | LC_ALL=C sort -u | while read -r p; do [ -f "$p" ] || echo "MISSING: $p"; done; echo "link check done"
+grep -o -E '\]\([^)]+\.md\)' README.md | tr -d '\r' | sed -E 's/^\]\((.*)\)$/\1/' | LC_ALL=C sort -u | while read -r p; do [ -f "$p" ] || echo "MISSING: $p"; done; echo "link check done"
 ```
 Expected: 只有 `link check done` 一行，没有 `MISSING`。
 
@@ -780,7 +780,7 @@ Expected: 只有 `structure check done` 一行，没有 `MISMATCH`。
 
 Run:
 ```bash
-spec=docs/superpowers/specs/2026-12-04-red-team-learning-repo-design.md; diff <(grep -E '^\| [0-4]\.[0-9]+ \|' "$spec" | cut -d'|' -f2,3) <(grep -E '^\| [0-4]\.[0-9]+ \|' README.md | cut -d'|' -f2,3) && echo "modules OK"; diff <(grep -E '^\| (0|2|3|4)\.[0-9]+ \|' "$spec" | cut -d'|' -f4) <(grep -E '^\| (0|2|3|4)\.[0-9]+ \|' README.md | cut -d'|' -f4) && echo "descriptions OK"
+spec=docs/superpowers/specs/2026-12-04-red-team-learning-repo-design.md; diff <(grep -E '^\| [0-4]\.[0-9]+ \|' "$spec" | tr -d '\r' | cut -d'|' -f2,3) <(grep -E '^\| [0-4]\.[0-9]+ \|' README.md | tr -d '\r' | cut -d'|' -f2,3) && echo "modules OK"; diff <(grep -E '^\| (0|2|3|4)\.[0-9]+ \|' "$spec" | tr -d '\r' | cut -d'|' -f4) <(grep -E '^\| (0|2|3|4)\.[0-9]+ \|' README.md | tr -d '\r' | cut -d'|' -f4) && echo "descriptions OK"
 ```
 Expected:
 ```
