@@ -20,7 +20,7 @@
 - Create: `templates/guide.md`（引导页模板，七节）
 - Create: `templates/note.md`（复盘笔记模板，八节）
 
-- [ ] **Step 1: 运行结构检查，确认现在不通过**
+- [x] **Step 1: 运行结构检查，确认现在不通过**
 
 Run:
 ```bash
@@ -28,7 +28,7 @@ mkdir -p templates && grep -c '^## ' templates/guide.md
 ```
 Expected: `grep: templates/guide.md: No such file or directory`，退出码非 0。
 
-- [ ] **Step 2: 从计划里提取两个模板文件**
+- [x] **Step 2: 从计划里提取两个模板文件**
 
 Run:
 ```bash
@@ -100,7 +100,7 @@ Expected: 无输出。
 （AI 检查笔记后写在这里，学习者不用填）
 ```
 
-- [ ] **Step 3: 运行结构检查，确认通过**
+- [x] **Step 3: 运行结构检查，确认通过**
 
 Run:
 ```bash
@@ -112,7 +112,7 @@ Expected:
 8
 ```
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 Run:
 ```bash
@@ -127,7 +127,7 @@ Expected: 一行提交摘要，`[main xxxxxxx] feat: add guide and note template
 **Files:**
 - Create: `AGENTS.md`（给 AI 的协作约定，ZCode 自动读取）
 
-- [ ] **Step 1: 运行内容检查，确认现在不通过**
+- [x] **Step 1: 运行内容检查，确认现在不通过**
 
 Run:
 ```bash
@@ -135,7 +135,7 @@ test -f AGENTS.md && grep -c -E '开始下一个主题|检查笔记|portswigger\
 ```
 Expected: 无输出，退出码非 0。
 
-- [ ] **Step 2: 从计划里提取 AGENTS.md**
+- [x] **Step 2: 从计划里提取 AGENTS.md**
 
 Run:
 ```bash
@@ -186,7 +186,7 @@ Expected: 无输出。
 - 练习只在靶场或自有环境里进行
 ```
 
-- [ ] **Step 3: 运行内容检查，确认通过**
+- [x] **Step 3: 运行内容检查，确认通过**
 
 Run:
 ```bash
@@ -197,7 +197,7 @@ Expected:
 3
 ```
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 Run:
 ```bash
@@ -212,7 +212,7 @@ Expected: 一行提交摘要，`[main xxxxxxx] feat: add AGENTS.md collaboration
 **Files:**
 - Create: `README.md`（大纲与进度，仓库入口）
 
-- [ ] **Step 1: 运行模块计数，确认现在不通过**
+- [x] **Step 1: 运行模块计数，确认现在不通过**
 
 Run:
 ```bash
@@ -220,7 +220,7 @@ test -f README.md && grep -c -E '^\| [0-4]\.[0-9]+ \|' README.md
 ```
 Expected: 无输出，退出码非 0。
 
-- [ ] **Step 2: 从计划里提取 README.md**
+- [x] **Step 2: 从计划里提取 README.md**
 
 Run:
 ```bash
@@ -367,7 +367,7 @@ Expected: 无输出。
 设计依据见[设计文档](docs/superpowers/specs/2026-12-04-red-team-learning-repo-design.md)。
 ```
 
-- [ ] **Step 3: 运行模块计数，确认通过**
+- [x] **Step 3: 运行模块计数，确认通过**
 
 Run:
 ```bash
@@ -380,7 +380,7 @@ Expected:
 43
 ```
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 Run:
 ```bash
@@ -398,7 +398,7 @@ Expected: 一行提交摘要，`[main xxxxxxx] feat: add README with the learnin
 - Create: `00-start/burp.md`（0.3 Burp Suite 入门）
 - Create: `00-start/linux.md`（0.4 Linux 命令行入门）
 
-- [ ] **Step 1: 运行结构检查，确认现在不通过**
+- [x] **Step 1: 运行结构检查，确认现在不通过**
 
 Run:
 ```bash
@@ -406,7 +406,7 @@ mkdir -p 00-start && diff <(grep '^## ' templates/guide.md) <(grep '^## ' 00-sta
 ```
 Expected: `grep: 00-start/ethics.md: No such file or directory`，并且 diff 列出七行差异。
 
-- [ ] **Step 2: 从计划里提取四个引导页**
+- [x] **Step 2: 从计划里提取四个引导页**
 
 Run:
 ```bash
@@ -646,7 +646,7 @@ Burp Suite 是 Web 渗透里最常用的工具。它是一个拦截代理：浏�
 卡住超过 20 分钟：向 AI 要提示（不要答案）→ 仍不行再看官方解法 → 把"我为什么没想到"写进笔记的实验记录。
 ```
 
-- [ ] **Step 3: 运行结构检查和链接清单检查，确认通过**
+- [x] **Step 3: 运行结构检查和链接清单检查，确认通过**
 
 Run:
 ```bash
@@ -690,7 +690,7 @@ EOF
 ```
 Expected: `URLS OK`。这 22 个链接在 2026-12-04 逐个打开核实过：刑法全文含修正案（十二）；网络安全法是修正后的版本，修正决定自 2026 年 1 月 1 日起施行；Burp 教程的每一页都能打开；MDN 四篇是中文；Bandit 第 0 关的登录信息是主机 `bandit.labs.overthewire.org`、端口 `2220`、用户名和密码均为 `bandit0`。
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 Run:
 ```bash
@@ -705,7 +705,7 @@ Expected: 一行提交摘要，`[main xxxxxxx] docs: add stage 0 guide pages`。
 **Files:**
 - Create: `00-start/notes/ethics.md`、`00-start/notes/http.md`、`00-start/notes/burp.md`、`00-start/notes/linux.md`（按模板生成，只填好标题）
 
-- [ ] **Step 1: 运行结构检查，确认现在不通过**
+- [x] **Step 1: 运行结构检查，确认现在不通过**
 
 Run:
 ```bash
@@ -713,7 +713,7 @@ test -f 00-start/notes/ethics.md && head -1 00-start/notes/ethics.md
 ```
 Expected: 无输出，退出码非 0。
 
-- [ ] **Step 2: 从模板生成四个空笔记**
+- [x] **Step 2: 从模板生成四个空笔记**
 
 每个笔记由 `templates/note.md` 生成，只把第一行的标题换成对应模块。
 
@@ -728,7 +728,7 @@ note linux "0.4 Linux 命令行入门 复盘"
 ```
 Expected: 无输出。
 
-- [ ] **Step 3: 运行结构检查，确认通过**
+- [x] **Step 3: 运行结构检查，确认通过**
 
 Run:
 ```bash
@@ -746,7 +746,7 @@ Expected:
   OK 8 sections
 ```
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 Run:
 ```bash
@@ -760,7 +760,7 @@ Expected: 一行提交摘要，`[main xxxxxxx] docs: scaffold stage 0 note files
 
 **Files:** 不创建文件，只运行检查。
 
-- [ ] **Step 1: README 里的内部链接都指向存在的文件**
+- [x] **Step 1: README 里的内部链接都指向存在的文件**
 
 Run:
 ```bash
@@ -768,7 +768,7 @@ grep -o -E '\]\([^)]+\.md\)' README.md | tr -d '\r' | sed -E 's/^\]\((.*)\)$/\1/
 ```
 Expected: 只有 `link check done` 一行，没有 `MISSING`。
 
-- [ ] **Step 2: 引导页和笔记的结构与模板一致**
+- [x] **Step 2: 引导页和笔记的结构与模板一致**
 
 Run:
 ```bash
@@ -776,7 +776,7 @@ for f in 00-start/ethics.md 00-start/http.md 00-start/burp.md 00-start/linux.md;
 ```
 Expected: 只有 `structure check done` 一行，没有 `MISMATCH`。
 
-- [ ] **Step 3: README 的完整大纲与设计文档第 3 节逐行一致**
+- [x] **Step 3: README 的完整大纲与设计文档第 3 节逐行一致**
 
 Run:
 ```bash
@@ -788,7 +788,7 @@ modules OK
 descriptions OK
 ```
 
-- [ ] **Step 4: 工作区干净**
+- [x] **Step 4: 工作区干净**
 
 Run:
 ```bash
